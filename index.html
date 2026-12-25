@@ -51,7 +51,7 @@ a:hover { color: #C06A3F; }
       <h1 style="font-family: 'Fraunces', serif; font-weight: 500; font-size: 60px; line-height: 1.05; margin: 0 0 18px; color: #FBF7EF;">Pobegni od gradske buke u skrivenu A-frame oazu</h1>
       <p style="font-size: 19px; color: #F2E7D6; margin: 0 0 30px; max-width: 560px;">Topla drvena kućica sa jacuzzijem i saunom, na dohvat planinske tišine. Mesto gde usporavate.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 14px;">
-        <a href="#kontakt" style="display: inline-block; background: #C06A3F; color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 28px; border-radius: 40px;">Pošalji upit za rezervaciju</a>
+        <a href="#rezervacija" style="display: inline-block; background: #C06A3F; color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 28px; border-radius: 40px;">Pošalji upit za rezervaciju</a>
         <a href="#galerija" style="display: inline-block; background: rgba(251,247,239,0.12); color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 28px; border-radius: 40px; border: 1px solid rgba(251,247,239,0.5);">Pogledaj galeriju</a>
       </div>
     </div>
@@ -121,7 +121,7 @@ a:hover { color: #C06A3F; }
         <div style="font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #E8C9A6; margin-bottom: 10px;">Cena po noćenju</div>
         <div style="font-family: 'Fraunces', serif; font-size: 68px; font-weight: 500; line-height: 1;">112&nbsp;€</div>
         <div style="font-size: 15px; color: #CBBFA8; margin: 8px 0 28px;">za celu kućicu, po noći</div>
-        <a href="#kontakt" style="display: block; background: #C06A3F; color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 20px; border-radius: 40px;">Rezerviši termin</a>
+        <a href="#rezervacija" style="display: block; background: #C06A3F; color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 20px; border-radius: 40px;">Rezerviši termin</a>
       </div>
     </div>
   </section>
@@ -190,13 +190,48 @@ a:hover { color: #C06A3F; }
     </div>
   </section>
 
+  <!-- REZERVACIJA / FORMA -->
+  <section id="rezervacija" style="box-sizing: border-box; max-width: 760px; margin: 0 auto; padding: 88px 40px;">
+    <div style="font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #C06A3F; font-weight: 600; margin-bottom: 14px;">Rezervacija i upit</div>
+    <h2 style="font-family: 'Fraunces', serif; font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0 0 18px; color: #35463A;">Pošaljite upit za rezervaciju</h2>
+    <p style="font-size: 18px; color: #574C40; margin: 0 0 28px;">Popunite formu i javljamo vam se u najkraćem roku sa potvrdom dostupnosti.</p>
+    <div id="forma-hvala" style="display: none; background: #35463A; color: #F4EDE1; border-radius: 16px; padding: 28px 24px; font-size: 17px;">Hvala! Vaš upit je uspešno poslat — javićemo vam se uskoro.</div>
+    <form id="rezervacija-forma" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">Ime i prezime
+        <input name="ime" type="text" required style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">E-mail
+        <input name="email" type="email" required style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">Telefon
+        <input name="telefon" type="tel" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">Broj gostiju
+        <input name="gosti" type="number" min="1" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">Datum dolaska
+        <input name="dolazak" type="date" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">Datum odlaska
+        <input name="odlazak" type="date" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420;">
+      </label>
+      <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #574C40;">Poruka
+        <textarea name="poruka" rows="4" style="font-family: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #D8C7AC; border-radius: 10px; background: #FBF7EF; color: #2B2420; resize: vertical;"></textarea>
+      </label>
+      <div id="forma-greska" style="grid-column: 1 / -1; display: none; color: #B0442A; font-size: 15px;">Došlo je do greške pri slanju. Pokušajte ponovo ili nas kontaktirajte e-mailom.</div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" style="width: 100%; background: #C06A3F; color: #FBF7EF; border: none; font-family: inherit; font-weight: 600; font-size: 16px; padding: 16px; border-radius: 40px; cursor: pointer;">Pošalji upit</button>
+      </div>
+    </form>
+  </section>
+
   <!-- KONTAKT / FOOTER -->
   <footer id="kontakt" style="background: #2B2420; color: #EADFC9;">
     <div style="box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 72px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;">
       <div>
         <div style="font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; margin-bottom: 14px;">Mila<span style="color: #C06A3F;">.</span></div>
         <p style="font-size: 16px; color: #C6B9A3; margin: 0 0 20px; max-width: 360px;">Rezervišite svoj boravak ili nam postavite pitanje — rado ćemo vam pomoći da isplanirate odmor.</p>
-        <a href="mailto:info@mila.rs" style="display: inline-block; background: #C06A3F; color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 40px;">Pošalji upit</a>
+        <a href="#rezervacija" style="display: inline-block; background: #C06A3F; color: #FBF7EF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 40px;">Pošalji upit</a>
       </div>
       <div style="font-size: 16px; line-height: 2;">
         <div style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9A8C76; margin-bottom: 8px;">Kontakt</div>
@@ -210,5 +245,34 @@ a:hover { color: #C06A3F; }
   </footer>
 
 </div>
+
+<script>
+(function(){
+  var f = document.getElementById('rezervacija-forma');
+  if(!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = f.querySelector('button[type=submit]');
+    var greska = document.getElementById('forma-greska');
+    greska.style.display = 'none';
+    if(btn){ btn.disabled = true; btn.textContent = 'Slanje...'; }
+    var data = {};
+    new FormData(f).forEach(function(v,k){ data[k] = v; });
+    data.sajt = 'Mila';
+    fetch('https://hook.eu1.make.com/45xubxufta8xwz9tlvchrefbek4v0mvq', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){
+      if(!r.ok) throw new Error('bad');
+      f.style.display = 'none';
+      document.getElementById('forma-hvala').style.display = 'block';
+    }).catch(function(){
+      greska.style.display = 'block';
+      if(btn){ btn.disabled = false; btn.textContent = 'Pošalji upit'; }
+    });
+  });
+})();
+</script>
 </body>
 </html>
