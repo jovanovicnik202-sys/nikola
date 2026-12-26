@@ -48,6 +48,20 @@ a:hover { color: #C06A3F; }
   [style*="padding: 20px 40px"]{padding:18px 22px !important;}
 }
 </style>
+<style>
+/* --- Animacije (CSS) --- */
+html.anim section, html.anim footer, html.anim main { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s ease; }
+html.anim section.in, html.anim footer.in, html.anim main.in { opacity: 1; transform: none; }
+[style*="border-radius: 40px"] { transition: transform .2s ease, box-shadow .2s ease; }
+[style*="border-radius: 40px"]:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(27,24,20,.18); }
+[style*="background: #FBF7EF"] { transition: transform .25s ease, box-shadow .25s ease; }
+[style*="background: #FBF7EF"]:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(27,24,20,.12); }
+#galerija img { transition: transform .5s ease, filter .5s ease; }
+#galerija img:hover { transform: scale(1.03); filter: brightness(1.05); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { html.anim section, html.anim footer, html.anim main { opacity: 1 !important; transform: none !important; transition: none !important; } }
+</style>
+<script>document.documentElement.className += ' anim';</script>
 </head>
 <body>
 
@@ -297,6 +311,20 @@ a:hover { color: #C06A3F; }
       if(btn){ btn.disabled = false; btn.textContent = 'Pošalji upit'; }
     });
   });
+})();
+</script>
+<script>
+/* --- Animacije: fade-up pri skrolovanju --- */
+(function(){
+  var els = document.querySelectorAll('section, footer, main');
+  function showAll(){ for (var i=0;i<els.length;i++) els[i].classList.add('in'); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { showAll(); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(el){ io.observe(el); });
+  setTimeout(showAll, 3000);
 })();
 </script>
 </body>
